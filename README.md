@@ -28,6 +28,8 @@ With the server running, open **http://localhost:8000/** in Edge or Chrome. Pres
 
 **What to expect / caveats:** This is a browser-based educational Python IDE, not an installed Python desktop app. It uses browser-delivered libraries; internet access may be required for initial loads.
 
+**Diagnostic limitations:** The source walkthrough lists non-comment lines with illustrative delays; it is not interpreter-level tracing. Runner timing includes wrapper overhead and does not independently establish Python execution time. Python memory usage is not measured.
+
 **Verification:** The HTTP server starting proves only that files are served; it does not prove every browser feature or third-party API is functioning. Open browser Developer Tools (F12) and check Console and Network for failures.
 
 ---
@@ -57,7 +59,7 @@ PyLearn IDE is a cutting-edge, browser-based Python development environment spec
 - **Flow Diagram Generator** - Automatically visualizes your code execution flow
 - **Data Structure Visualizer** - Graphically represents lists, dictionaries, and other data structures
 - **Plot Generation** - Preview matplotlib-style plots directly in the browser
-- **Memory Usage Analyzer** - Track memory consumption of your code
+- **Runner timing** - Displays elapsed JavaScript runner time; Python heap usage is not measured
 
 ### 🎓 Learning Resources
 
