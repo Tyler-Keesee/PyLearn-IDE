@@ -11,7 +11,7 @@ class PythonRunner {
             totalExecutions: 0,
             averageExecutionTime: 0,
             lastExecutionTime: 0,
-            memoryUsage: 0
+            memoryUsage: null
         };
         this.debugMode = false;
         this.traceExecution = false;
@@ -209,7 +209,7 @@ class PythonRunner {
         const lines = code.split('\n');
         const numberedLines = lines.map((line, index) => `#L${index + 1}: ${line}`).join('\n');
         
-        this.handleOutput('Execution trace:', 'trace-header');
+        this.handleOutput('Illustrative source walkthrough (not runtime tracing):', 'trace-header');
         
         // In a real implementation, this would use a more sophisticated tracing mechanism
         // For now, we'll simulate line-by-line execution with delays
@@ -237,8 +237,8 @@ class PythonRunner {
         const prevTotal = (this.executionMetrics.totalExecutions - 1) * this.executionMetrics.averageExecutionTime;
         this.executionMetrics.averageExecutionTime = (prevTotal + executionTime) / this.executionMetrics.totalExecutions;
         
-        // Simulate memory usage (this would be replaced with actual metrics in a real implementation)
-        this.executionMetrics.memoryUsage = Math.random() * 50 + 10; // Random MB between 10-60
+        // Brython heap measurement is not implemented; never present random data as telemetry.
+        this.executionMetrics.memoryUsage = null;
         
         if (this.debugMode) {
             this.displayExecutionMetrics();
@@ -248,9 +248,9 @@ class PythonRunner {
     displayExecutionMetrics() {
         const metrics = `
             <div class="metrics-container">
-                <div class="metric">Execution time: ${this.executionMetrics.lastExecutionTime.toFixed(2)}ms</div>
-                <div class="metric">Average time: ${this.executionMetrics.averageExecutionTime.toFixed(2)}ms</div>
-                <div class="metric">Memory usage: ~${this.executionMetrics.memoryUsage.toFixed(1)}MB</div>
+                <div class="metric">Runner elapsed time: ${this.executionMetrics.lastExecutionTime.toFixed(2)}ms</div>
+                <div class="metric">Average runner time: ${this.executionMetrics.averageExecutionTime.toFixed(2)}ms</div>
+                <div class="metric">Python memory usage: not measured</div>
                 <div class="metric">Total executions: ${this.executionMetrics.totalExecutions}</div>
             </div>
         `;
